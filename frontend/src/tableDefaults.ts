@@ -2,7 +2,7 @@
 // gcloud values are shortened for display, and per-row actions.
 
 import { lastSegment } from "./consoleLinks.ts";
-import { flattenRow } from "./flatten.ts";
+import { at, flattenRow, isRecord } from "./flatten.ts";
 
 type Row = Record<string, unknown>;
 
@@ -42,6 +42,14 @@ export function sshCommand(row: Row, project: string): string | undefined {
   return `gcloud compute ssh --zone ${zone} --tunnel-through-iap --project ${project} ${name}`;
 }
 
+// readyStatus gives a Knative-style resource's Ready condition status
+// ("True", "False" or "Unknown"), as Cloud Run reports it.
+export function readyStatus(row: Row): unknown {
+  const conds = at(row, "status", "conditions");
+  const ready = Array.isArray(conds) ? conds.find((c) => isRecord(c) && c["type"] === "Ready") : undefined;
+  return isRecord(ready) ? ready["status"] : undefined;
+}
+
 export const TABLE_DEFAULTS: Readonly<Record<string, TableDefaults>> = {
   vms: {
     columns: ["name", "zone", "status"],
@@ -64,6 +72,17 @@ export const TABLE_DEFAULTS: Readonly<Record<string, TableDefaults>> = {
   scheduler: {
     columns: ["name", "schedule", "state", "description"],
     display: { name: (r) => lastSegment(r["name"]) },
+  },
+  "run-services": {
+    columns: ["name", "region", "url", "ready", "revision", "lastModifier"],
+    display: {
+      name: (r) => at(r, "metadata", "name"),
+      region: (r) => at(r, "metadata", "labels", "cloud.googleapis.com/location"),
+      url: (r) => at(r, "status", "url"),
+      ready: readyStatus,
+      revision: (r) => at(r, "status", "latestReadyRevisionName"),
+      lastModifier: (r) => at(r, "metadata", "annotations", "serving.knative.dev/lastModifier"),
+    },
   },
 };
 

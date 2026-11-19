@@ -306,6 +306,7 @@ console links still use the full value from gcloud.
 | VMs | name, zone, status | `zone`, `machineType` → last segment (`europe-west1-b`) | ⌨ next to the name copies `gcloud compute ssh --zone ZONE --tunnel-through-iap --project PROJECT NAME` |
 | MIGs | name, region, size, targetSize | `region` is computed: the MIG's region, or the region of its zone; `zone`, `instanceTemplate` → last segment | |
 | Schedules | name, schedule, state, description | `name` → job ID (after the last `/`) | |
+| Cloud Run services | name, region, url, ready, revision, lastModifier | computed from `metadata.name`, the `cloud.googleapis.com/location` label, `status.url`, the `Ready` condition, `status.latestReadyRevisionName` and the `serving.knative.dev/lastModifier` annotation | |
 
 The ⌨ button only appears when the name, zone and project contain nothing but
 `a-z 0-9 . : -`. A value from gcloud therefore can never put shell syntax on
