@@ -261,6 +261,7 @@ which opens in a new tab. The links are defined per service in
 | GKE clusters | `name` | `kubernetes/clusters/details/<location>/<name>/details` |
 | Pub/Sub topics, subscriptions | `name` | `cloudpubsub/{topic,subscription}/detail/<id>` |
 | Secrets | `name` | `security/secret-manager/secret/<id>/versions` |
+| Cloud Run services | `name` | `run/detail/<region>/<name>/metrics` |
 
 - Every URL carries `?project=<project>`.
 - Links are built from the command that produced the output, not from

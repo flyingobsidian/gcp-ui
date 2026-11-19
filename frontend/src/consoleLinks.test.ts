@@ -58,6 +58,13 @@ test("priority services", () => {
   }
 });
 
+test("Cloud Run service names link to the service details", () => {
+  const svc = { metadata: { name: "api", labels: { "cloud.googleapis.com/location": "europe-west1" } } };
+  const link = linkerFor("run-services", P)!;
+  assert.equal(link(svc, "name"), "https://console.cloud.google.com/run/detail/europe-west1/api/metrics?project=my-proj");
+  assert.equal(link({ metadata: { name: "api" } }, "name"), undefined);
+});
+
 test("linkerFor without a spec or project", () => {
   assert.equal(linkerFor("enabled-apis", P), undefined);
   assert.equal(linkerFor(undefined, P), undefined);

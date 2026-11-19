@@ -6,6 +6,8 @@
 // path segment and URI-encoded, so it cannot change the URL's host or path
 // structure.
 
+import { at } from "./flatten.ts";
+
 type Row = Record<string, unknown>;
 
 export interface LinkSpec {
@@ -86,6 +88,11 @@ export const CONSOLE_LINKS: Readonly<Record<string, LinkSpec>> = {
   "pubsub-subscriptions": {
     columns: ["name"],
     url: (r, p) => consoleUrl("cloudpubsub/subscription/detail", [resourceSegment(r["name"], "subscriptions")], p),
+  },
+  "run-services": {
+    columns: ["name"],
+    url: (r, p) => consoleUrl("run/detail",
+      [str(at(r, "metadata", "labels", "cloud.googleapis.com/location")), str(at(r, "metadata", "name")), "metrics"], p),
   },
   secrets: {
     columns: ["name"],
