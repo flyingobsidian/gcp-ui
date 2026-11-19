@@ -2,6 +2,7 @@
 // gcloud values are shortened for display, and per-row actions.
 
 import { lastSegment } from "./consoleLinks.ts";
+import { flattenRow } from "./flatten.ts";
 
 type Row = Record<string, unknown>;
 
@@ -77,11 +78,12 @@ export function displayColumns(found: readonly string[], d: TableDefaults | unde
   return [...found, ...extra];
 }
 
-// displayRow returns the row as shown: raw values with display overrides
-// applied. Sorting and filtering work on these values.
+// displayRow returns the row as shown: raw values flattened into dot-path
+// columns (see flattenRow), with display overrides applied. Sorting and
+// filtering work on these values.
 export function displayRow(row: Row, d: TableDefaults | undefined): Row {
-  if (!d?.display) return row;
-  const out: Row = { ...row };
+  const out = flattenRow(row);
+  if (!d?.display) return out;
   for (const [c, f] of Object.entries(d.display)) {
     if (c in row || d.columns.includes(c)) out[c] = f(row);
   }

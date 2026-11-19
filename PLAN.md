@@ -148,8 +148,9 @@ snapshot.
   can be exported as JSON. Named workspaces are supported, e.g. "prod-oncall".
 - **Rendering JSON:**
   - Lists: a table with per-view column presets, with a fallback of inferred
-    scalar fields. Sort, filter and show/hide columns all happen client-side. A
-    `project` column is added in group panes.
+    scalar fields. Nested fields are flattened to dot-path columns. Sort,
+    filter and show/hide columns all happen client-side. A `project` column is
+    added in group panes.
   - Detail: a collapsible JSON tree with copy-path and copy-value.
   - A raw JSON toggle on every pane.
 - **Navigation:** a command palette (Ctrl-K) for target → view, with fuzzy match

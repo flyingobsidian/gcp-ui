@@ -20,6 +20,8 @@ interface Props {
   table: string;
   project: string;
   defaults?: TableDefaults;
+  // fallbackColumns are shown by default when defaults name no columns.
+  fallbackColumns?: readonly string[];
   linkFor?: CellLinker;
 }
 
@@ -36,7 +38,7 @@ interface Drag {
 //
 // Cells show display values (see tableDefaults), which are also what sorting
 // and filtering use; console links and row actions get the raw gcloud row.
-export function DataTable({ rows, columns, prefs, table, project, defaults, linkFor }: Props) {
+export function DataTable({ rows, columns, prefs, table, project, defaults, fallbackColumns, linkFor }: Props) {
   // prefs is not reactive; bump re-renders after changes.
   const [, setVersion] = useState(0);
   const bump = () => setVersion((v) => v + 1);
@@ -64,8 +66,9 @@ export function DataTable({ rows, columns, prefs, table, project, defaults, link
   }, [copied]);
 
   const layout = prefs.layout(table);
-  const allCols = orderColumns(displayColumns(columns, defaults), layout.order.length ? layout.order : defaults?.columns ?? []);
-  const cols = visibleColumns(allCols, layout.visible, defaults?.columns);
+  const defaultCols = defaults?.columns ?? fallbackColumns;
+  const allCols = orderColumns(displayColumns(columns, defaults), layout.order.length ? layout.order : defaultCols ?? []);
+  const cols = visibleColumns(allCols, layout.visible, defaultCols);
   const sort = prefs.sort(project, table);
   const shown = filterRows(view, cols, filter);
   const sorted = sortRows(shown, sort && cols.includes(sort.column) ? sort : undefined);
@@ -156,7 +159,7 @@ export function DataTable({ rows, columns, prefs, table, project, defaults, link
               <ColumnMenu
                 columns={allCols}
                 visible={cols}
-                hasDefaults={!!defaults}
+                hasDefaults={!!defaultCols}
                 onToggle={(c) => { prefs.setVisible(table, toggleColumn(cols, c)); bump(); }}
                 onShowAll={() => { prefs.setVisible(table, [...allCols]); bump(); }}
                 onDefaults={() => { prefs.setVisible(table, undefined); bump(); }}

@@ -269,6 +269,11 @@ which opens in a new tab. The links are defined per service in
 
 ## Result tables
 
+- **Nested fields:** nested objects become dot-path columns, e.g.
+  `metadata.name`, `status.url` or `metadata.labels.environment`. Arrays such
+  as `status.conditions` stay whole, as one compact-JSON cell. Every column is
+  in the ☰ menu. Services without defaults show their top-level scalar fields
+  at first, plus deeper ones while there are fewer than three.
 - **Sort:** click a column header to cycle ascending ▲, descending ▼, then off.
   Numbers sort numerically and text sorts naturally (`vm-2` before `vm-10`).
   Empty cells always go last.

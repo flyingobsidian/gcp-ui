@@ -39,11 +39,14 @@ test("Schedules: short name", () => {
   assert.equal(displayRow({ name: "projects/p/locations/europe-west2/jobs/nightly" }, d)["name"], "nightly");
 });
 
-test("no defaults leaves rows and columns alone", () => {
-  const row = { a: 1 };
-  assert.equal(displayRow(row, undefined), row);
+test("no defaults leaves flat rows and columns alone", () => {
+  assert.deepEqual(displayRow({ a: 1 }, undefined), { a: 1 });
   assert.deepEqual(displayColumns(["a"], undefined), ["a"]);
   // instanceTemplate is shortened only when present; region is a default
   // column, so it is always computed.
   assert.deepEqual(displayRow({ other: "x/y" }, defaultsFor("migs")), { other: "x/y", region: "" });
+});
+
+test("rows without display overrides are still flattened", () => {
+  assert.deepEqual(displayRow({ a: { b: 1 } }, undefined), { "a.b": 1 });
 });
