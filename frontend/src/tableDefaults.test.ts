@@ -34,6 +34,17 @@ test("MIGs: region for regional and zonal groups", () => {
   assert.equal(displayRow({ name: "m", zone: ZONE_URL }, d)["zone"], "europe-west1-b");
 });
 
+test("Buckets: location type and storage class from either key style", () => {
+  const d = defaultsFor("buckets");
+  const display = { name: "b1", location: "EU", location_type: "multi-region", default_storage_class: "STANDARD", storage_url: "gs://b1/" };
+  const raw = { name: "b1", location: "EU", locationType: "multi-region", storageClass: "STANDARD" };
+  for (const b of [display, raw]) {
+    const row = displayRow(b, d);
+    assert.deepEqual(d!.columns.map((c) => row[c]), ["b1", "EU", "multi-region", "STANDARD"]);
+  }
+  assert.deepEqual(displayColumns(Object.keys(display), d), [...Object.keys(display), "locationType", "storageClass"]);
+});
+
 test("Schedules: short name", () => {
   const d = defaultsFor("scheduler");
   assert.equal(displayRow({ name: "projects/p/locations/europe-west2/jobs/nightly" }, d)["name"], "nightly");

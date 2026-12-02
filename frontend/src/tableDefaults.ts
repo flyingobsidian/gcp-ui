@@ -69,6 +69,14 @@ export const TABLE_DEFAULTS: Readonly<Record<string, TableDefaults>> = {
       instanceTemplate: (r) => lastSegment(r["instanceTemplate"]),
     },
   },
+  buckets: {
+    // gcloud's display record uses snake_case keys; --raw uses the API's.
+    columns: ["name", "location", "locationType", "storageClass"],
+    display: {
+      locationType: (r) => r["location_type"] ?? r["locationType"],
+      storageClass: (r) => r["default_storage_class"] ?? r["storageClass"],
+    },
+  },
   scheduler: {
     columns: ["name", "schedule", "state", "description"],
     display: { name: (r) => lastSegment(r["name"]) },
