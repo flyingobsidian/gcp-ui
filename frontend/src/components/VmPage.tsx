@@ -73,8 +73,8 @@ export function VmPage({ target }: { target: VmTarget }) {
   return (
     <div class="vm-page">
       <nav class="crumbs">
-        <a href={`/?layout=${project}/vms`} title="List the VMs in this project">{project}</a>
-        <span class="muted"> / VMs / {zone}</span>
+        <a href={`/?layout=${project}/vms`} title="List the VMs in this project">{project} / VMs</a>
+        <span class="muted"> / {zone}</span>
       </nav>
       <header class="vm-head">
         <h1>{name}</h1>
@@ -94,9 +94,11 @@ export function VmPage({ target }: { target: VmTarget }) {
         </span>
       </header>
       <div class={`status ${state.error ? "error" : ""}`}>
-        {state.error || (state.running
-          ? (state.fromListAt !== undefined ? `from VM list cached ${ageText(Date.now() - state.fromListAt)} · fetching…` : "fetching…")
-          : state.durationMs !== undefined ? `gcloud ${state.durationMs} ms` : "")}
+        {[
+          state.error,
+          state.fromListAt !== undefined ? `showing VM list cached ${ageText(Date.now() - state.fromListAt)}` : "",
+          state.running ? "fetching…" : state.durationMs !== undefined ? `gcloud ${state.durationMs} ms` : "",
+        ].filter(Boolean).join(" · ")}
       </div>
       {vm && <VmDetails vm={vm} />}
     </div>
