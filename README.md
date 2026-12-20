@@ -244,16 +244,43 @@ pane   := [project] ["/" [service] ["@" location]]
 - The maximum age is `RESULT_MAX_AGE_MS` in `frontend/src/resultCache.ts`
   (3600 s).
 
+## VM details
+
+In the VMs table, each VM name links to gcp-ui's own page for that VM instead
+of the console:
+
+```
+http://localhost:8080/?vm=<project>/<zone>/<name>
+```
+
+- **Where it opens:** with a single pane, the page replaces the list in the
+  same tab, and Back returns to the list. When the window is split into
+  several panes, it opens in a new tab so the layout stays put. Ctrl/Cmd-click
+  always opens a new tab.
+- **Speed:** the page paints at once from the cached VM list when there is
+  one, then always runs `gcloud compute instances describe` for the current
+  state. **⟳ Refresh** runs it again.
+- **Contents:** summary (status, machine type, CPU platform, timestamps, MIG
+  and instance template), network interfaces with internal and external IPs,
+  network tags, disks, service accounts and scopes, scheduling, labels,
+  metadata, and the raw JSON.
+- **Actions:** **⌨ ssh** copies the same IAP `gcloud compute ssh` command as
+  the table, and **Cloud console ↗** opens the VM in the console.
+- **Validation:** the project, zone and name in the URL are checked before
+  gcloud runs. A malformed `?vm=` shows the normal panes instead.
+
+The page links back to the project's VM list.
+
 ## Console links
 
 In list results, some cells link to the matching Google Cloud console page,
 which opens in a new tab. The links are defined per service in
-`frontend/src/consoleLinks.ts`:
+`frontend/src/consoleLinks.ts`. VM names link to the [VM details](#vm-details)
+page instead (`frontend/src/cellLinks.ts`).
 
 | Service | Linked columns | Console page |
 |---|---|---|
 | MIGs | `name`, `baseInstanceName` | `compute/instanceGroups/details/<zone or region>/<name>?tab=overview` |
-| VMs | `name` | `compute/instancesDetail/zones/<zone>/instances/<name>` |
 | Buckets | `name` | `storage/browser/<bucket>` |
 | Schedules | `name` | `cloudscheduler/jobs/edit/<location>/<job>` |
 | Workflows | `name` | `workflows/workflow/<location>/<workflow>/executions` |
