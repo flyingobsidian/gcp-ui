@@ -2,7 +2,7 @@ module github.com/flyingobsidian/gcp-ui
 
 go 1.26.12
 
-require github.com/flyingobsidian/gcloud-go v0.0.0-20261219152055-bb0a39c3efca
+require github.com/flyingobsidian/gcloud-go v0.0.0-20261220105531-f7184c9ffaad
 
 require (
 	cloud.google.com/go/auth v0.24.1-0.20261001053825-dbc26066f70a // indirect

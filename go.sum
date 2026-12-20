@@ -11,8 +11,8 @@ github.com/dustin/go-humanize v1.0.1 h1:GzkhY7T5VNhEkwH0PVJgjz+fX1rhBrR7pRT3mDkp
 github.com/dustin/go-humanize v1.0.1/go.mod h1:Mu1zIs6XwVuF/gI1OepvI0qD18qycQx+mFykh5fBlto=
 github.com/felixge/httpsnoop v1.1.0 h1:3YtUj32ZZkqZtt3sZZsClsymw/QDuVfpNhoA31zeORc=
 github.com/felixge/httpsnoop v1.1.0/go.mod h1:Zqxgdd+1Rkcz8euOqdr7lqgCRJztwr5hp9vDSi5UZCE=
-github.com/flyingobsidian/gcloud-go v0.0.0-20261219152055-bb0a39c3efca h1:XWSCwH8E7qZ7IpA52RKh/g6t+ILqJjXLqgW5qPBBzG8=
-github.com/flyingobsidian/gcloud-go v0.0.0-20261219152055-bb0a39c3efca/go.mod h1:FWIZW4RbSCLCTV9IujITWf7TSxg8guBn3vmB19grUQc=
+github.com/flyingobsidian/gcloud-go v0.0.0-20261220105531-f7184c9ffaad h1:ptr1ht+77hWLn+s+gK1HeDNYGyJ+OCCjLqUXkTP8C6M=
+github.com/flyingobsidian/gcloud-go v0.0.0-20261220105531-f7184c9ffaad/go.mod h1:FWIZW4RbSCLCTV9IujITWf7TSxg8guBn3vmB19grUQc=
 github.com/go-logr/logr v1.2.2/go.mod h1:jdQByPbusPIv2/zmleS9BjJVeZ6kBagPoEUsqbVz/1A=
 github.com/go-logr/logr v1.4.4 h1:tG4xh9yMsRCAiodLVTxyrkzSZ9+o0L1Kg/+cPVcbP/8=
 github.com/go-logr/logr v1.4.4/go.mod h1:9T104GzyrTigFIr8wt5mBrctHMim0Nb2HLGrmQ40KvY=
