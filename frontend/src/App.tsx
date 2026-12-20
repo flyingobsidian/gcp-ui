@@ -107,6 +107,7 @@ export function App() {
             onChange={(next, push) => onChange(p.id!, next, push)}
             onSplit={(dir) => onSplit(p.id!, dir)}
             onClose={panes.length > 1 ? () => onClose(p.id!) : undefined}
+            multiPane={panes.length > 1}
             active={panes.length > 1 && p.id === active?.id}
             shortcut={p.id === active?.id}
             onActivate={() => { if (p.id !== activeId) setActiveId(p.id); }}

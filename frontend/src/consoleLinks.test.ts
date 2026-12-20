@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { CONSOLE_LINKS, consoleUrl, lastSegment, linkerFor, resourceSegment } from "./consoleLinks.ts";
+import { CONSOLE_LINKS, consoleUrl, lastSegment, linkerFor, resourceSegment, vmConsoleUrl } from "./consoleLinks.ts";
 import { serviceById } from "./services.ts";
 
 const P = "my-proj";
@@ -41,8 +41,6 @@ test("MIG names and base instance names link to the MIG overview", () => {
 
 test("priority services", () => {
   const cases: [string, Record<string, unknown>, string][] = [
-    ["vms", { name: "vm-1", zone: "https://www.googleapis.com/compute/v1/projects/my-proj/zones/europe-west2-a" },
-      "https://console.cloud.google.com/compute/instancesDetail/zones/europe-west2-a/instances/vm-1?project=my-proj"],
     ["buckets", { name: "my-bucket" }, "https://console.cloud.google.com/storage/browser/my-bucket?project=my-proj"],
     ["buckets", { storage_url: "gs://other-bucket/" }, "https://console.cloud.google.com/storage/browser/other-bucket?project=my-proj"],
     ["scheduler", { name: "projects/my-proj/locations/europe-west2/jobs/nightly" },
@@ -58,6 +56,12 @@ test("priority services", () => {
   }
 });
 
+test("vmConsoleUrl", () => {
+  assert.equal(vmConsoleUrl({ name: "vm-1", zone: "https://www.googleapis.com/compute/v1/projects/my-proj/zones/europe-west2-a" }, P),
+    "https://console.cloud.google.com/compute/instancesDetail/zones/europe-west2-a/instances/vm-1?project=my-proj");
+  assert.equal(vmConsoleUrl({ name: "vm-1" }, P), undefined);
+});
+
 test("Cloud Run service names link to the service details", () => {
   const svc = { metadata: { name: "api", labels: { "cloud.googleapis.com/location": "europe-west1" } } };
   const link = linkerFor("run-services", P)!;
@@ -68,5 +72,5 @@ test("Cloud Run service names link to the service details", () => {
 test("linkerFor without a spec or project", () => {
   assert.equal(linkerFor("enabled-apis", P), undefined);
   assert.equal(linkerFor(undefined, P), undefined);
-  assert.equal(linkerFor("vms", ""), undefined);
+  assert.equal(linkerFor("migs", ""), undefined);
 });

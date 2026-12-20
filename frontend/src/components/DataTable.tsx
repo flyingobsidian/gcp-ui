@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { copyToClipboard } from "../clipboard.ts";
-import type { CellLinker } from "../consoleLinks.ts";
+import { linkTarget, type CellLinker } from "../cellLinks.ts";
 import { highlight } from "../search.ts";
 import { displayColumns, displayRow, type RowAction, type TableDefaults } from "../tableDefaults.ts";
 import { cellText, filterRows } from "../tableFilter.ts";
@@ -23,6 +23,8 @@ interface Props {
   // fallbackColumns are shown by default when defaults name no columns.
   fallbackColumns?: readonly string[];
   linkFor?: CellLinker;
+  // multiPane opens gcp-ui pages in a new tab (see linkTarget).
+  multiPane?: boolean;
 }
 
 interface Drag {
@@ -38,7 +40,7 @@ interface Drag {
 //
 // Cells show display values (see tableDefaults), which are also what sorting
 // and filtering use; console links and row actions get the raw gcloud row.
-export function DataTable({ rows, columns, prefs, table, project, defaults, fallbackColumns, linkFor }: Props) {
+export function DataTable({ rows, columns, prefs, table, project, defaults, fallbackColumns, linkFor, multiPane = false }: Props) {
   // prefs is not reactive; bump re-renders after changes.
   const [, setVersion] = useState(0);
   const bump = () => setVersion((v) => v + 1);
@@ -214,14 +216,15 @@ export function DataTable({ rows, columns, prefs, table, project, defaults, fall
                 {cols.map((c) => {
                   const text = cellText(row[c]);
                   const content = filter.trim() ? <Highlighted text={text} query={filter} /> : text;
-                  const href = text ? linkFor?.(raw, c) : undefined;
+                  const link = text ? linkFor?.(raw, c) : undefined;
                   const w = widthOf(c);
                   const actions = (defaults?.actions?.[c] ?? []).filter((a) => a.copyText(raw, project) !== undefined);
                   return (
                     <td key={c}>
                       <div class="cell" style={w ? { width: `${w}px` } : undefined} title={w ? text : undefined}>
-                        {href
-                          ? <a href={href} target="_blank" rel="noopener noreferrer" title="Open in Google Cloud console">{content}</a>
+                        {link
+                          ? <a href={link.href} target={linkTarget(link, multiPane)} rel="noopener noreferrer"
+                              title={link.inApp ? "Show details" : "Open in Google Cloud console"}>{content}</a>
                           : content}
                         {actions.map((a, j) => {
                           const key = `${i}:${c}:${j}`;

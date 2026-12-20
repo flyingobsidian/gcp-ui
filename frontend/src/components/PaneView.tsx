@@ -32,6 +32,8 @@ interface Props {
   onChange: (p: Pane, push: boolean) => void;
   onSplit: (dir: "row" | "col") => void;
   onClose?: () => void;
+  // multiPane is true when the layout has more than one pane.
+  multiPane: boolean;
   // active highlights the pane last interacted with (when there are
   // several); shortcut gives its project picker the "/" key.
   active: boolean;
@@ -49,7 +51,7 @@ export function commandFor(p: Pane, prefs: ServicePrefs): string {
 // PaneView is one pane: project and service pickers, command line, Run,
 // split/close buttons and the results table. It starts from pane (project +
 // service + location) and reports changes through onChange.
-export function PaneView({ pane: initial, shared, onChange, onSplit, onClose, active, shortcut, onActivate }: Props) {
+export function PaneView({ pane: initial, shared, onChange, onSplit, onClose, multiPane, active, shortcut, onActivate }: Props) {
   const { store, prefs, tablePrefs, results, recent } = shared;
   const [project, setProject] = useState(initial.project);
   const [command, setCommand] = useState(() => commandFor(initial, prefs));
@@ -147,6 +149,7 @@ export function PaneView({ pane: initial, shared, onChange, onSplit, onClose, ac
         run={run}
         commandRef={commandBox}
         tablePrefs={tablePrefs}
+        multiPane={multiPane}
         controls={
           <span class="pane-controls">
             <button type="button" tabIndex={-1} title="Split into two columns (copy to the right)" aria-label="Split into columns"

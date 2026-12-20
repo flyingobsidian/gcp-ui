@@ -1,6 +1,6 @@
 import type { ComponentChildren, RefObject } from "preact";
 import { useMemo } from "preact/hooks";
-import { linkerFor } from "../consoleLinks.ts";
+import { cellLinkerFor } from "../cellLinks.ts";
 import { ageText } from "../resultCache.ts";
 import { matchCommand } from "../services.ts";
 import type { TablePrefs } from "../tablePrefs.ts";
@@ -18,6 +18,8 @@ interface Props {
   tablePrefs: TablePrefs;
   // controls are rendered at the end of the command line (pane buttons).
   controls?: ComponentChildren;
+  // multiPane is true when the window shows more than one pane.
+  multiPane: boolean;
 }
 
 // tableIdFor names the table produced by a non-catalogue command by its
@@ -29,7 +31,7 @@ function tableIdFor(args: readonly string[]): string {
 
 // CommandPane is the command line (pickers, gcloud command, Run) and the
 // output of the last run.
-export function CommandPane({ pickers, command, onCommand, onRun, run, commandRef, tablePrefs, controls }: Props) {
+export function CommandPane({ pickers, command, onCommand, onRun, run, commandRef, tablePrefs, controls, multiPane }: Props) {
   const submit = (e: Event) => {
     e.preventDefault();
     onRun();
@@ -39,7 +41,7 @@ export function CommandPane({ pickers, command, onCommand, onRun, run, commandRe
   // Links are derived from the command that produced the output, not from
   // whatever is currently typed in the command line.
   const serviceId = useMemo(() => (run.args ? matchCommand(run.args)?.service.id : undefined), [run.args]);
-  const linkFor = useMemo(() => linkerFor(serviceId, run.project ?? ""), [serviceId, run.project]);
+  const linkFor = useMemo(() => cellLinkerFor(serviceId, run.project ?? ""), [serviceId, run.project]);
   const table = serviceId ?? tableIdFor(run.args ?? []);
   return (
     <section class="pane">
@@ -70,7 +72,7 @@ export function CommandPane({ pickers, command, onCommand, onRun, run, commandRe
       <div class="output">
         {out && (
           <JsonView value={out.output !== undefined ? out.output : out.outputText ?? ""}
-            prefs={tablePrefs} table={table} project={run.project ?? ""} linkFor={linkFor} />
+            prefs={tablePrefs} table={table} project={run.project ?? ""} linkFor={linkFor} multiPane={multiPane} />
         )}
       </div>
     </section>

@@ -46,7 +46,8 @@ export function consoleUrl(path: string, segments: readonly string[], project: s
 }
 
 // vmConsoleUrl is the console page of a VM, from a row of
-// `gcloud compute instances list` or `describe`.
+// `gcloud compute instances list` or `describe`. VM names in list tables link
+// to gcp-ui's own VM page instead (see cellLinks.ts); that page links here.
 export const vmConsoleUrl = (r: Row, project: string) =>
   consoleUrl("compute/instancesDetail/zones", [lastSegment(r["zone"]), "instances", str(r["name"])], project);
 
@@ -55,10 +56,6 @@ export const CONSOLE_LINKS: Readonly<Record<string, LinkSpec>> = {
     columns: ["name", "baseInstanceName"],
     url: (r, p) => consoleUrl("compute/instanceGroups/details",
       [lastSegment(r["region"]) || lastSegment(r["zone"]), str(r["name"])], p, { tab: "overview" }),
-  },
-  vms: {
-    columns: ["name"],
-    url: vmConsoleUrl,
   },
   buckets: {
     columns: ["name"],
