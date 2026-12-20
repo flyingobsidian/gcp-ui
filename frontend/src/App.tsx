@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { errorText, getList } from "./api.ts";
+import { browserStorage as storage } from "./browserStorage.ts";
 import { PaneView, type Shared } from "./components/PaneView.tsx";
 import { RecentProjects } from "./recentProjects.ts";
 import { ResultCache } from "./resultCache.ts";
@@ -12,14 +13,6 @@ import {
 } from "./viewState.ts";
 
 const SELECTED_KEY = "gcpui:selectedProject";
-
-function storage(): Storage | null {
-  try {
-    return window.localStorage;
-  } catch {
-    return null;
-  }
-}
 
 // initialView reads the view from the URL, or starts with one pane on the
 // last picked project.
