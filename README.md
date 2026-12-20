@@ -46,8 +46,15 @@ prompt and never enable a disabled API.
 | `make gcloud-go-update REF=main` | Pin another commit, branch or tag in `go.mod` |
 | `make gcloud-go-local` | Build against the checkout in `../gcloud-go` (or `GCLOUD_GO_DIR=…`) using a gitignored `go.work` |
 | `make gcloud-go-versioned` | Remove `go.work` and go back to the version pinned in `go.mod` |
+| `make gcloud-go-check-release` | Fail unless `go.mod` pins a commit that a gcloud-go release tag points at |
 
 The gcloud-go version is printed at startup.
+
+CI ignores any `go.work` (`GOWORK=off`) and builds against the version in
+`go.mod`, which must be a gcloud-go release: CI runs
+`make gcloud-go-check-release`. After testing against a local checkout, tag a
+gcloud-go release and pin it with `make gcloud-go-update REF=<tag>` before
+pushing.
 
 gcloud-go's tags (e.g. `582.0.0`) are not Go module versions, so `go.mod`
 records a pseudo-version (`v0.0.0-<date>-<commit>`). `REF=582.0.0` still

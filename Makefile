@@ -14,7 +14,7 @@ REF ?= main
 GCLOUD_GO_VERSION = $(shell go list -m -f '{{if .Version}}{{.Version}}{{else}}local:{{.Dir}}{{end}}' $(GCLOUD_GO))
 
 .PHONY: build go-build frontend frontend-deps frontend-test frontend-typecheck run test test-v vet fmt lint clean \
-	gcloud-go-local gcloud-go-versioned gcloud-go-update gcloud-go-which
+	gcloud-go-local gcloud-go-versioned gcloud-go-update gcloud-go-which gcloud-go-check-release
 
 build: frontend go-build
 
@@ -39,6 +39,16 @@ gcloud-go-update:
 
 gcloud-go-which:
 	@echo "gcloud-go: $(GCLOUD_GO_VERSION)"
+
+# Fail unless go.mod pins gcloud-go to a commit that a gcloud-go release tag
+# points at. CI builds against go.mod (go.work is gitignored), so this keeps
+# CI on a released version rather than an arbitrary branch commit.
+gcloud-go-check-release:
+	@v=$$(GOWORK=off go list -m -f '{{.Version}}' $(GCLOUD_GO)); \
+	c=$${v##*-}; \
+	tag=$$(git ls-remote --tags https://$(GCLOUD_GO) | awk -v c="$$c" 'index($$1, c) == 1 { sub("refs/tags/", "", $$2); sub("\\^\\{\\}$$", "", $$2); print $$2; exit }'); \
+	if [ -z "$$tag" ]; then echo "gcloud-go $$v is not a release tag; run make gcloud-go-update REF=<tag>"; exit 1; fi; \
+	echo "gcloud-go $$v is release $$tag"
 
 $(FRONTEND_STAMP): frontend/package.json frontend/package-lock.json
 	cd frontend && npm ci --ignore-scripts
