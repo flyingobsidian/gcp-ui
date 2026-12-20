@@ -135,3 +135,32 @@ table.data th.menu-cell, table.data td.menu-cell { padding: 0 4px 0 0; width: 1.
 .reset-layout:hover { color: var(--fg); }
 td a { color: var(--accent); text-decoration: none; }
 td a:hover { text-decoration: underline; }
+
+/* VM details page */
+.vm-page { height: 100%; overflow: auto; padding: 10px 16px 24px; }
+.crumbs a, .vm-actions a { color: var(--accent); text-decoration: none; }
+.crumbs a:hover, .vm-actions a:hover { text-decoration: underline; }
+.vm-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 6px 0 2px; }
+.vm-head h1 { font-size: 1.4em; margin: 0; }
+.vm-status { padding: 1px 8px; border: 1px solid currentColor; border-radius: 10px; font-size: 0.85em; }
+.vm-status.ok { color: #3fb950; }
+.vm-status.off { color: var(--muted); }
+.vm-status.busy { color: #e3b341; }
+.vm-actions { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.vm-actions button.copied { color: #3fb950; }
+.vm-actions button.failed { color: var(--error); }
+.vm-page > .status { padding: 4px 0 8px; }
+.vm-sections { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(60ch, 100%), 1fr)); gap: 12px 24px; align-items: start; }
+.vm-section { min-width: 0; overflow-x: auto; }
+.vm-section h2 { font-size: 0.85em; font-weight: normal; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0 0 4px; padding-bottom: 2px; border-bottom: 1px solid var(--border); }
+.vm-section p { margin: 0; }
+.fields { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 16px; margin: 0; }
+.fields dt { color: var(--muted); }
+.fields dd { margin: 0; overflow-wrap: anywhere; }
+.fields dd pre { max-height: 16em; overflow: auto; }
+table.small td { color: var(--fg); }
+.vm-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.vm-tags code { border: 1px solid var(--border); padding: 0 6px; }
+.vm-raw { grid-column: 1 / -1; }
+.vm-raw summary { cursor: pointer; color: var(--muted); }
+.vm-raw pre { background: var(--bg-sunk); border: 1px solid var(--border); padding: 8px; margin-top: 4px; }

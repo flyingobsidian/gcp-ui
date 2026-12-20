@@ -45,6 +45,11 @@ export function consoleUrl(path: string, segments: readonly string[], project: s
   return `${CONSOLE}/${path}${tail ? `/${tail}` : ""}?${params}`;
 }
 
+// vmConsoleUrl is the console page of a VM, from a row of
+// `gcloud compute instances list` or `describe`.
+export const vmConsoleUrl = (r: Row, project: string) =>
+  consoleUrl("compute/instancesDetail/zones", [lastSegment(r["zone"]), "instances", str(r["name"])], project);
+
 export const CONSOLE_LINKS: Readonly<Record<string, LinkSpec>> = {
   migs: {
     columns: ["name", "baseInstanceName"],
@@ -53,7 +58,7 @@ export const CONSOLE_LINKS: Readonly<Record<string, LinkSpec>> = {
   },
   vms: {
     columns: ["name"],
-    url: (r, p) => consoleUrl("compute/instancesDetail/zones", [lastSegment(r["zone"]), "instances", str(r["name"])], p),
+    url: vmConsoleUrl,
   },
   buckets: {
     columns: ["name"],

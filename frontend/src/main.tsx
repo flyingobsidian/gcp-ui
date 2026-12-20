@@ -3,6 +3,8 @@ import { meta } from "./api.ts";
 import { App } from "./App.tsx";
 import { adoptFragmentToken } from "./auth.ts";
 import { AuthGate } from "./components/AuthGate.tsx";
+import { VmPage } from "./components/VmPage.tsx";
+import { readVmTarget } from "./vmRoute.ts";
 import "./styles.css";
 
 const cookieName = meta("gcpui-cookie");
@@ -16,4 +18,6 @@ window.addEventListener("hashchange", () => {
   location.reload();
 });
 
-render(<AuthGate><App /></AuthGate>, document.getElementById("app")!);
+// ?vm=project/zone/name shows one VM's details instead of the panes.
+const vm = readVmTarget(location.search);
+render(<AuthGate>{vm ? <VmPage target={vm} /> : <App />}</AuthGate>, document.getElementById("app")!);
