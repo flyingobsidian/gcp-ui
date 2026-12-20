@@ -48,6 +48,12 @@ const MAX_SIZE = 1000;
 
 const PROJECT = /^([a-z][a-z0-9.-]*[a-z0-9]:)?[a-z][a-z0-9-]{4,28}[a-z0-9]$/;
 
+// isValidProject accepts project IDs, including domain-scoped ones
+// ("example.com:my-project").
+export function isValidProject(s: string): boolean {
+  return PROJECT.test(s);
+}
+
 export const emptyPane = (): Pane => ({ kind: "pane", project: "", service: "", location: "" });
 
 export function pane(project: string, service = "", location = ""): Pane {
@@ -104,7 +110,7 @@ function parsePane(raw: string): Pane {
   const location = at === -1 ? "" : rest.slice(at + 1);
   const svc = serviceById(service);
   return pane(
-    PROJECT.test(project) ? project : "",
+    isValidProject(project) ? project : "",
     svc ? service : "",
     svc?.locationFlag && isValidLocation(location) ? location : "",
   );
